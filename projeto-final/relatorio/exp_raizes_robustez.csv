@@ -1,0 +1,8 @@
+f_alvo_hz,deslocamento_hz,chute_inicial_hz,raiz_encontrada_hz,erro_hz,iteracoes,diagnostico
+59.7,0.05,59.75,59.700368,0.000368,3,Convergiu para o pico
+59.7,0.2,59.9,59.700368,0.000368,4,Convergiu para o pico
+59.7,0.4,60.1,54.248274,5.451726,4,Convergiu para outro extremo (mínimo ou lóbulo)
+59.7,0.6,60.3,60.693859,0.993859,4,Convergiu para outro extremo (mínimo ou lóbulo)
+59.7,0.8,60.5,60.693859,0.993859,4,Convergiu para outro extremo (mínimo ou lóbulo)
+59.7,1.2,60.9,61.687465,1.987465,4,Convergiu para outro extremo (mínimo ou lóbulo)
+59.7,2.0,61.7,61.687465,1.987465,2,Convergiu para outro extremo (mínimo ou lóbulo)

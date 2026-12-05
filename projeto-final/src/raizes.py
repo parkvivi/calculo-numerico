@@ -165,20 +165,18 @@ def refinar_frequencias(t, sinal, fs, num_picos=3, metodo="newton"):
 
         try:
             if metodo == "newton":
-                f_raiz, hist = newton(f_obj, df_obj, x0=f0, eps=1e-5)
+                f_raiz, hist = newton(f_obj, df_obj, x0=f0, eps=1e-6)
             elif metodo == "bisseccao":
-                # Isola a raiz em uma janela de +/- 2 Hz em torno do chute da FFT
-                f_raiz, hist = bisseccao(f_obj, a=f0 - 2.0, b=f0 + 2.0, eps=1e-5)
+                f_raiz, hist = bisseccao(f_obj, a=f0 - 0.5, b=f0 + 0.5, eps=1e-6)
             elif metodo == "secante":
-                f_raiz, hist = secante(f_obj, x0=f0 - 0.5, x1=f0 + 0.5, eps=1e-5)
+                f_raiz, hist = secante(f_obj, x0=f0 - 0.2, x1=f0 + 0.2, eps=1e-6)
             else:
                 raise ValueError(f"Método '{metodo}' não reconhecido.")
 
-            freqs_refinadas.append(round(f_raiz, 4))
+            freqs_refinadas.append(float(f_raiz))
             relatorios[f"{f0:.1f}Hz"] = hist
         except Exception as e:
-            # Em caso de falha de convergência, preserva o chute inicial da FFT
-            freqs_refinadas.append(round(f0, 4))
+            freqs_refinadas.append(float(f0))
             relatorios[f"{f0:.1f}Hz"] = f"Falha: {e}"
 
     return sorted(freqs_refinadas), relatorios
