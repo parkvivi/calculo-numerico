@@ -11,6 +11,7 @@ import numpy as np
 RAIZ = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(RAIZ))
 from src.mmq import montar_matriz, mmq
+from src.raizes import refinar_frequencias
 
 from scipy.io import wavfile
 
@@ -34,8 +35,8 @@ def experimento_a():
         d = np.load(RAIZ / audio["arquivo_npz"])
         t, ruidoso, limpo, fs = d["t"], d["ruidoso"], d["limpo"], int(d["fs"])
 
-        # TODO: trocar depois pelas frequências da MP!!!
-        freqs = [float(x) for x in audio["freqs_ruido"].split(";")]
+        freqs, _ = refinar_frequencias(t, ruidoso, fs, num_picos=int(audio["n_tons"]), metodo="newton")
+        #freqs = [float(x) for x in audio["freqs_ruido"].split(";")]
 
         A = montar_matriz(t, freqs)
         for metodo in METODOS:
