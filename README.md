@@ -15,7 +15,7 @@ calculo-numerico/
 |       ├── tc-1/                   # trabalho computacional 1
 |       ├── tc-2/                   # trabalho computacional 2
 |       ├── tc-3/                   # trabalho computacional 3
-|       └── tc-5/                   # trabalho computacional 4    
+|       └── tc-4/                   # trabalho computacional 4    
 ├── projeto-final                   
 |       ├── src/                    # implementação dos métodos
 |       ├── experimentos/           # pipeline de execução

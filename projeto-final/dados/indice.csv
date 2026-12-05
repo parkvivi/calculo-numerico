@@ -1,0 +1,8 @@
+nome,tipo,arquivo_npz,arquivo_wav_limpo,arquivo_wav_ruidoso,fs,duracao,n_amostras,n_tons,freqs_ruido,snr_db,seed
+tom1_snr20,sintetico,dados/tom1_snr20.npz,dados/tom1_snr20_limpo.wav,dados/tom1_snr20_ruidoso.wav,8000,1.0,8000,1,60,20,42
+tom1_snr10,sintetico,dados/tom1_snr10.npz,dados/tom1_snr10_limpo.wav,dados/tom1_snr10_ruidoso.wav,8000,1.0,8000,1,60,10,42
+tom1_snr0,sintetico,dados/tom1_snr0.npz,dados/tom1_snr0_limpo.wav,dados/tom1_snr0_ruidoso.wav,8000,1.0,8000,1,60,0,42
+tom3_snr10,sintetico,dados/tom3_snr10.npz,dados/tom3_snr10_limpo.wav,dados/tom3_snr10_ruidoso.wav,8000,1.0,8000,3,60;120;180,10,42
+tom3_snr0,sintetico,dados/tom3_snr0.npz,dados/tom3_snr0_limpo.wav,dados/tom3_snr0_ruidoso.wav,8000,1.0,8000,3,60;120;180,0,42
+tom3_snr_neg5,sintetico,dados/tom3_snr_neg5.npz,dados/tom3_snr_neg5_limpo.wav,dados/tom3_snr_neg5_ruidoso.wav,8000,1.0,8000,3,60;120;180,-5,42
+tom2_nao_inteiro,sintetico,dados/tom2_nao_inteiro.npz,dados/tom2_nao_inteiro_limpo.wav,dados/tom2_nao_inteiro_ruidoso.wav,8000,1.0,8000,2,59.7;143.3,5,42
