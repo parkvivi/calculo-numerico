@@ -124,7 +124,7 @@ def d2P_df2(f, t, sinal, h=1e-4):
 # 3. IDENTIFICAÇÃO DE CHUTES (FFT) E REFINAMENTO DOS PICOS
 # =====================================================================
 
-def estimar_chutes_fft(t, sinal, fs, num_picos=3, f_min=10.0, f_max=1000.0):
+def estimar_chutes_fft(t, sinal, fs, num_picos=3, f_min=10.0, f_max=200.0):
     """Usa a FFT discreta para encontrar os picos de maior energia."""
     N = len(sinal)
     freqs_fft = np.fft.rfftfreq(N, d=1.0 / fs)
