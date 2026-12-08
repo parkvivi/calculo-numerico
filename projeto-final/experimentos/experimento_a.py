@@ -9,6 +9,7 @@ O ajuste é feito duas vezes: com as frequências DETECTADAS (o pipeline real)
 e com as frequências VERDADEIRAS (referência), para medir quanto do resultado
 depende da precisão da busca de frequências.
 '''
+
 import csv
 import sys
 from pathlib import Path
@@ -157,14 +158,13 @@ def grafico_snr_metodos(linhas, caminho):
     for dtype, cor in ((np.float32, "tab:gray"), (np.float64, "k")):
         teto = 20 * np.log10(1 / np.finfo(dtype).eps)
         ax2.axhline(teto, color=cor, ls="--", lw=1)
-        ax2.text(len(nomes) - 0.5, teto + 4, f"teto {np.dtype(dtype).name} ≈ {teto:.0f} dB",
-                 ha="right", fontsize=7, color=cor, zorder=5,
-                 bbox=dict(facecolor="white", edgecolor="none", pad=1))
+        ax2.text(1.01, teto, f"teto\n{np.dtype(dtype).name}\n≈ {teto:.0f} dB",
+                 transform=ax2.get_yaxis_transform(), ha="left", va="center", fontsize=7, color=cor)
     ax2.set_ylim(0, 340)
 
     fig.suptitle("SNR depois da filtragem por método e precisão")
     fig.tight_layout()
-    fig.savefig(caminho, dpi=150)
+    fig.savefig(caminho, dpi=150, bbox_inches="tight")
     plt.close(fig)
 
 
