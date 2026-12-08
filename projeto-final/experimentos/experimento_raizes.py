@@ -131,16 +131,16 @@ def gerar_grafico(pasta_relatorio):
     fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(12, 4.6))
 
     # Painel (a): Periodograma contínuo ao redor de 59.7 Hz
-    grade_f = np.linspace(57.5, 62.0, 220)
+    grade_f = np.linspace(53.0, 62.0, 450)
     P_cont = [periodograma_continuo(f, t, ruidoso) for f in grade_f]
     P_chute = periodograma_continuo(f0, t, ruidoso)
     P_newton = periodograma_continuo(raiz_n, t, ruidoso)
 
     ax1.plot(grade_f, P_cont, color="tab:blue", lw=1.8, label="Periodograma contínuo P(f)")
     ax1.axvline(f_alvo, color="k", ls=":", lw=1.2, label=f"Frequência real ({f_alvo} Hz)")
-    ax1.scatter([f0], [P_chute], color="tab:orange", zorder=5, s=55, label=f"Chute FFT ({f0:.1f} Hz)")
-    ax1.scatter([raiz_n], [P_newton], color="tab:red", marker="*", zorder=6, s=110, label=f"Refinado ({raiz_n:.4f} Hz)")
-    ax1.set_title("(a) Refinamento de pico fora da grade da FFT")
+    ax1.scatter([f0], [P_chute], color="tab:orange", zorder=5, s=55, label=f"Chute ruim ({f0:.1f} Hz)")
+    ax1.scatter([raiz_n], [P_newton], color="tab:red", marker="*", zorder=6, s=110, label=f"Newton foi para um mínimo ({raiz_n:.2f} Hz)")
+    ax1.set_title("(a) Chute ruim: o Newton cai num mínimo de P(f)")
     ax1.set_xlabel("Frequência f (Hz)")
     ax1.set_ylabel("Energia P(f)")
     ax1.grid(True, alpha=0.25)

@@ -127,8 +127,8 @@ def d2P_df2(f, t, sinal, h=1e-4):
 def estimar_chutes_fft(t, sinal, fs, num_picos=3, f_min=10.0, f_max=200.0):
     """Usa a FFT discreta para encontrar os picos de maior energia."""
     N = len(sinal)
-    freqs_fft = np.fft.rfftfreq(N, d=1.0 / fs)
-    espectro = np.abs(np.fft.rfft(sinal)) ** 2
+    freqs_fft = np.fft.rfftfreq(8 * N, d=1.0 / fs)        # zero-padding: grade 8x mais fina
+    espectro = np.abs(np.fft.rfft(sinal, n=8 * N)) ** 2
 
     # Restringe à faixa de frequências relevante
     mascara = (freqs_fft >= f_min) & (freqs_fft <= f_max)

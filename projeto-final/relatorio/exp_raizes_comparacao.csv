@@ -35,9 +35,9 @@ tom3_snr_neg5,-5,newton,180.0,180.0,179.995087,0.0,0.004913,2,ok
 tom3_snr_neg5,-5,secante,60.0,60.0,59.997883,0.0,0.002117,3,ok
 tom3_snr_neg5,-5,secante,120.0,120.0,120.002162,0.0,0.002162,3,ok
 tom3_snr_neg5,-5,secante,180.0,180.0,179.995087,0.0,0.004913,3,ok
-tom2_nao_inteiro,5,bisseccao,59.7,60.0,59.700378,0.3,0.000378,14,ok
-tom2_nao_inteiro,5,bisseccao,143.3,143.0,143.298737,0.3,0.001263,15,ok
-tom2_nao_inteiro,5,newton,59.7,60.0,54.727335,0.3,4.972665,7,ok
-tom2_nao_inteiro,5,newton,143.3,143.0,143.298734,0.3,0.001266,6,ok
-tom2_nao_inteiro,5,secante,59.7,60.0,59.700368,0.3,0.000368,5,ok
-tom2_nao_inteiro,5,secante,143.3,143.0,143.298734,0.3,0.001266,4,ok
+tom2_nao_inteiro,5,bisseccao,59.7,59.75,59.700378,0.05,0.000378,14,ok
+tom2_nao_inteiro,5,bisseccao,143.3,143.25,143.298737,0.05,0.001263,15,ok
+tom2_nao_inteiro,5,newton,59.7,59.75,59.700368,0.05,0.000368,3,ok
+tom2_nao_inteiro,5,newton,143.3,143.25,143.298734,0.05,0.001266,3,ok
+tom2_nao_inteiro,5,secante,59.7,59.75,59.700368,0.05,0.000368,3,ok
+tom2_nao_inteiro,5,secante,143.3,143.25,143.298734,0.05,0.001266,3,ok
